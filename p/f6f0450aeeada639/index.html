@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Notes for Listo | Luis Minvielle</title>
+  <title>Luis Minvielle wrote these notes for Listo</title>
   <style>
     :root { color-scheme: light dark; --bg: light-dark(#fff, #0e1012); --fg: light-dark(#141413, #f2f2ef); --mut: light-dark(#5c5c57, #9c9c94); --line: light-dark(#e5e5e0, #26292e); }
     * { box-sizing: border-box; }
@@ -39,66 +39,66 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="meta">For Lucía and Gabriel · Listo - from Luis Minvielle (Marketing Lead candidate)</div>
+      <div class="meta">I wrote this for Lucía and Gabriel at Listo.</div>
       <h1>Can Listo tell which page booked the demo?</h1>
-      <p style="color: var(--fg); font-weight: 500; margin-bottom: 6px;">Lucía told me the role is about real pipeline, not just visibility.</p>
-      <p>So on Dec 9 I tested your live "Book a demo" flow from a few content pages. Below is what I saw in the browser, the check I'd run in HubSpot to confirm it, plus numbers I own from the product I market and build.</p>
+      <p style="color: var(--fg); font-weight: 500; margin-bottom: 6px;">Lucía told me this role is measured by pipeline.</p>
+      <p>So on Dec 9 I tested your live "Book a demo" flow from a few content pages. Below I show what I saw in the browser and the check I'd run in HubSpot to confirm it. I also share numbers from the product I market and build.</p>
     </header>
 
     <section>
-      <h2>Two checks on the "Book a demo" modal</h2>
-      <p class="note">Same modal on every page I tried: home, <code>/listicles/walkie-talkie-alternatives-…</code> and <code>/comparisons/listo-vs-hotsos</code>. Step 1 asks for venue type. Step 2 loads a HubSpot calendar.</p>
+      <h2>Here is what the "Book a demo" modal does</h2>
+      <p class="note">The same modal opens on every page I tried: the home page, <code>/listicles/walkie-talkie-alternatives-…</code> and <code>/comparisons/listo-vs-hotsos</code>. Step 1 asks for the venue type. Step 2 loads a HubSpot calendar.</p>
       <div class="row">
         <div class="title">The calendar loads without page context</div>
-        <div class="desc">Step 2 is a plain iframe of <code>meetings-na2.hubspot.com/tina-marie-alaniz?embed=true</code>. HubSpot's own embed script adds the visitor token, page path and UTMs to that URL. In my browser this one carried none of them, even when I landed with <code>?utm_source=google</code>. <strong>First check:</strong> for meetings booked through this modal, what source and conversion page does HubSpot record? If it's mostly Direct or Offline, demos can't be traced back to the 189 pages in your sitemap yet.</div>
+        <div class="desc">Step 2 is a plain iframe of <code>meetings-na2.hubspot.com/tina-marie-alaniz?embed=true</code>. HubSpot's own embed script adds the visitor token, page path and UTMs to that URL. In my browser this one carried none of them, even when I landed with <code>?utm_source=google</code>. <strong>I'd check this first:</strong> which source and conversion page does HubSpot record for meetings booked through this modal? If most read Direct or Offline, demos can't be traced back to the 189 pages in your sitemap yet.</div>
       </div>
       <div class="row">
         <div class="title">The venue pick may be lost</div>
-        <div class="desc">"We'll match you with a specialist who knows it." All four choices open the same calendar URL, with nothing added to it. I saw no GA4 or HubSpot event fire on the pick. <strong>First check:</strong> does a booked meeting record whether the lead runs a stadium or a hotel? Without it you can't see which vertical's content produces demos.</div>
+        <div class="desc">The modal promises "We'll match you with a specialist who knows it." All four choices open the same calendar URL. Nothing gets added to it. I saw no GA4 or HubSpot event fire on the pick. <strong>I'd check this first:</strong> does a booked meeting record whether the lead runs a stadium or a hotel? If it doesn't, you can't see which vertical's content produces demos.</div>
       </div>
       <div class="shots">
         <figure class="shot">
-          <a href="demo-step1-venue.jpg" target="_blank" rel="noopener"><img src="demo-step1-venue.jpg" alt="Listo Book a demo modal, step 1: choose venue type" /></a>
-          <figcaption>Step 1: venue type</figcaption>
+          <a href="demo-step1-venue.jpg" target="_blank" rel="noopener"><img src="demo-step1-venue.jpg" alt="Step 1 of the Listo demo modal asks for the venue type" /></a>
+          <figcaption>Step 1 asks for the venue type.</figcaption>
         </figure>
         <figure class="shot">
-          <a href="demo-step2-calendar.jpg" target="_blank" rel="noopener"><img src="demo-step2-calendar.jpg" alt="Listo Book a demo modal, step 2: HubSpot calendar for Hotels, Resorts and Casinos" /></a>
-          <figcaption>Step 2: same calendar for all 4 picks, bare URL</figcaption>
+          <a href="demo-step2-calendar.jpg" target="_blank" rel="noopener"><img src="demo-step2-calendar.jpg" alt="Step 2 of the Listo demo modal opens a HubSpot calendar" /></a>
+          <figcaption>Step 2 opens the same calendar for all four picks.</figcaption>
         </figure>
       </div>
-      <p class="note" style="margin-top: 14px;"><strong style="color: var(--fg);">If HubSpot confirms it:</strong> load the calendar through HubSpot's supported embed script, save the venue pick on the contact, run a test booking, then check what lands in the CRM. That unlocks a weekly report of demos by page and by vertical.</p>
+      <p class="note" style="margin-top: 14px;"><strong style="color: var(--fg);">If HubSpot confirms it,</strong> I'd load the calendar through HubSpot's supported embed script. I'd save the venue pick on the contact too. Then I'd run a test booking to see what lands in the CRM. That gives you a weekly report of demos by page and by vertical.</p>
     </section>
 
     <section>
-      <h2>Numbers I own</h2>
+      <h2>These are numbers I own</h2>
       <div class="row">
-        <div><span class="num">2% → 13%</span><span class="sub">email capture, <a href="https://draconicchart.com" target="_blank" rel="noopener" style="color: inherit;">DraconicChart</a> (PostHog)</span></div>
-        <div class="desc">Share of free-chart users who leave their email, July vs Oct–Nov 2026. I instrumented each step myself, then rebuilt the capture for phones.</div>
+        <div><span class="num">2% → 13%</span><span class="sub">Email capture rose this much on <a href="https://draconicchart.com" target="_blank" rel="noopener" style="color: inherit;">DraconicChart</a>.</span></div>
+        <div class="desc">I measured the share of free-chart users who leave their email in July. I measured it again in October and November 2026. I instrumented each step myself. Then I rebuilt the capture for phones.</div>
       </div>
       <div class="row">
-        <div><span class="num">~2× buy rate</span><span class="sub">by entry page</span></div>
-        <div class="desc">I tagged the entry page of every visitor in PostHog (Jul–Dec 2026). Draconic-chart entrants bought at about twice the rate of birth-chart entrants. That told me which flow to fix next.</div>
+        <div><span class="num">About 2×</span><span class="sub">The entry page changed the buy rate this much.</span></div>
+        <div class="desc">I tagged the entry page of every visitor in PostHog from July to December 2026. Visitors who entered on the draconic chart bought at about twice the rate of birth-chart visitors. That told me which flow to fix next.</div>
       </div>
       <div class="row">
-        <div><span class="num">54 of 72</span><span class="sub">AI answers citing Suno (Apr 2026)</span></div>
-        <div class="desc">Tracked AI-assistant answers that cited Suno pointed to the content hub I write for.</div>
+        <div><span class="num">54 of 72</span><span class="sub">AI answers that cited Suno went to my hub.</span></div>
+        <div class="desc">Suno's April 2026 audit tracked which pages AI assistants cited. Most of those citations pointed to the content hub I write for.</div>
       </div>
     </section>
 
     <section>
-      <h2>How I'd run it</h2>
+      <h2>This is how I'd run it</h2>
       <div class="cols">
         <div>
-          <h3>Week 1: measure</h3>
-          <p>Confirm the booking handoff in HubSpot. Fix it. Track demos by page, vertical and source from then on.</p>
+          <h3>In week 1 I'd measure</h3>
+          <p>I'd confirm the booking handoff in HubSpot and fix it. From then on I'd track demos by page, vertical and source.</p>
         </div>
         <div>
-          <h3>Weeks 2–4: build</h3>
-          <p>A 5-question test on Dec 7: ChatGPT named Listo in 4. Google's AI Overviews cited it in none. That's where I'd start testing pages.</p>
+          <h3>In weeks 2 to 4 I'd build</h3>
+          <p>I ran a 5-question test on Dec 7. ChatGPT named Listo in 4 answers. Google's AI Overviews cited it in none. I'd start testing pages there.</p>
         </div>
         <div>
-          <h3>Every week: report</h3>
-          <p>Demos and pipeline from organic, by page. Visibility numbers go underneath.</p>
+          <h3>Every week I'd report</h3>
+          <p>I'd report demos and pipeline from organic search for each page. Visibility numbers would go underneath.</p>
         </div>
       </div>
     </section>
