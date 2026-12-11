@@ -16,6 +16,9 @@
   button { display: block; width: 100%; text-align: left; font: inherit; font-size: 17px; padding: 12px 14px; margin: 10px 0; border: 1px solid #111; border-radius: 6px; background: #fff; cursor: pointer; }
   button:hover, button:focus { background: #f1f1f1; }
   button.go { background: #111; color: #fff; text-align: center; }
+  button:disabled { color: #111; cursor: default; }
+  button.right { border-width: 2px; font-weight: 600; }
+  button.right::after { content: "  ✓"; }
   .verdict { margin: 14px 0; padding: 12px 14px; border-left: 4px solid #111; background: #f6f6f6; display: none; }
   .verdict.on { display: block; }
   .score { font-size: 14px; color: #555; }
@@ -104,7 +107,7 @@
     const isRight = b.hasAttribute('data-right');
     answered += 1; if (isRight) right += 1;
     posthog.capture('game_answer', { question: screen.dataset.q, answer: b.dataset.a, correct: isRight });
-    screen.querySelectorAll('button').forEach((x) => { x.disabled = true; x.style.opacity = x.hasAttribute('data-right') ? 1 : 0.45; });
+    screen.querySelectorAll('button').forEach((x) => { x.disabled = true; x.style.opacity = x.hasAttribute('data-right') ? 1 : 0.4; if (x.hasAttribute('data-right')) x.classList.add('right'); });
     screen.querySelector('.verdict').classList.add('on');
     const next = document.createElement('button');
     next.className = 'go'; next.textContent = screen.id === 's4' ? 'See how you did' : 'Next';
@@ -126,7 +129,7 @@
     document.querySelectorAll('.screen[data-q]').forEach((s) => {
       delete s.dataset.done;
       s.querySelector('.verdict').classList.remove('on');
-      s.querySelectorAll('button').forEach((x) => { if (x.classList.contains('go')) x.remove(); else { x.disabled = false; x.style.opacity = 1; } });
+      s.querySelectorAll('button').forEach((x) => { if (x.classList.contains('go')) x.remove(); else { x.disabled = false; x.style.opacity = 1; x.classList.remove('right'); } });
     });
   });
 </script>
