@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Luis Minvielle wrote these notes for Improvado</title>
   <style>
-    :root { color-scheme: light dark; --bg: light-dark(#fff, #0e1012); --fg: light-dark(#141413, #f2f2ef); --mut: light-dark(#5c5c57, #9c9c94); --line: light-dark(#e5e5e0, #26292e); --acc: light-dark(#2a78d6, #5b9cf0); --gray: light-dark(#c3c7cd, #464b53); }
+    :root { color-scheme: light dark; --bg: light-dark(#fff, #0e1012); --fg: light-dark(#141413, #f2f2ef); --mut: light-dark(#5c5c57, #9c9c94); --line: light-dark(#e5e5e0, #26292e); }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 -apple-system, BlinkMacSystemFont, Inter, sans-serif; -webkit-font-smoothing: antialiased; }
     .wrap { max-width: 780px; margin: 0 auto; padding: 40px 24px 56px; }
@@ -18,95 +18,59 @@
     section { padding: 24px 0; border-bottom: 1px solid var(--line); }
     section:last-of-type { border-bottom: 0; }
     .note { font-size: 12.5px; color: var(--mut); margin: 0 0 14px; }
-    code { font: 12px ui-monospace, Menlo, monospace; }
     .row { display: grid; grid-template-columns: 1.1fr 2fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); align-items: baseline; }
     .title { font-weight: 600; }
     .num { font: 600 17px/1.2 ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
     .sub { display: block; font-size: 12px; color: var(--mut); margin-top: 2px; }
     .desc { color: var(--mut); }
     .desc strong { color: var(--fg); font-weight: 600; }
-    .chart { margin: 6px 0 16px; }
-    .chart figcaption { font-size: 12px; color: var(--mut); margin-top: 4px; }
-    svg text { font: 11px -apple-system, BlinkMacSystemFont, Inter, sans-serif; fill: var(--mut); }
-    svg text.b { fill: var(--fg); font-weight: 600; }
-    svg .grid { stroke: var(--line); }
-    svg .ln { stroke: var(--acc); }
-    svg .dot { fill: var(--acc); stroke: var(--bg); stroke-width: 2; }
-    svg .hi { fill: var(--acc); }
-    svg .lo { fill: var(--gray); }
-    table { border-collapse: collapse; width: 100%; margin: 4px 0 14px; }
-    td { padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; }
-    td.q { width: 38%; }
-    td.d { width: 34%; white-space: nowrap; }
-    td.d i { display: inline-block; width: 18px; height: 11px; margin-right: 3px; border-radius: 2px; background: var(--line); }
-    td.d i.on { background: var(--acc); }
-    td.p { font-weight: 600; font-size: 12.5px; }
+    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+    .shot { margin: 0; }
+    .shot a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { font-size: 12px; color: var(--mut); margin-top: 6px; }
     .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 12px; }
     .cols h3 { font-size: 13px; font-weight: 600; margin: 0 0 6px; }
     .cols p { font-size: 12.5px; color: var(--mut); margin: 0; }
-    @media (max-width: 680px) { .row, .cols { grid-template-columns: 1fr; gap: 12px; } td.q { width: auto; } td.d i { width: 10px; } }
+    @media (max-width: 680px) { .row, .cols, .shots { grid-template-columns: 1fr; gap: 12px; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="meta">I wrote this for Gregory at Improvado.</div>
-      <h1>Who reaches Improvado's comparison pages from Google?</h1>
-      <p style="color: var(--fg); font-weight: 500; margin-bottom: 6px;">I applied for the SEO &amp; Website Optimization role on Nov 23.</p>
-      <p>So I checked how improvado.io does in US search. I pulled SE Ranking, SpyFu, Moz and live Google results on Nov 30. I reread your sitemap on Dec 11. Every traffic number below is a third-party estimate. Your Search Console data would confirm or correct each one. I also share numbers from my own work.</p>
+      <div class="meta">I wrote this for Elena at Improvado.</div>
+      <h1>Teams leaving Supermetrics can't find Improvado on Google</h1>
+      <p>My Dec 7 assignment says Improvado's SEO should go after the teams that leave Supermetrics. This page shows the two searches behind that call. I also share numbers from my own work.</p>
     </header>
 
     <section>
-      <h2>Organic clicks have dropped every month since May</h2>
-      <figure class="chart">
-        <svg viewBox="0 0 700 180" width="100%" role="img" aria-label="Estimated monthly US organic clicks from May 2025 to October 2026"><line x1="40" x2="680" y1="150.0" y2="150.0" class="grid"/><text x="32" y="154.0" text-anchor="end">0k</text><line x1="40" x2="680" y1="106.0" y2="106.0" class="grid"/><text x="32" y="110.0" text-anchor="end">20k</text><line x1="40" x2="680" y1="62.0" y2="62.0" class="grid"/><text x="32" y="66.0" text-anchor="end">40k</text><line x1="40" x2="680" y1="18.0" y2="18.0" class="grid"/><text x="32" y="22.0" text-anchor="end">60k</text><polyline fill="none" class="ln" stroke-width="2" points="40,63.80399999999999 77,53.133999999999986 114,38.78999999999999 151,57.46799999999999 188,68.512 225,69.41399999999999 262,70.55799999999999 299,92.448 336,76.982 373,72.934 410,50.16399999999999 447,49.349999999999994 484,33.22399999999999 521,40.19799999999999 558,61.25199999999998 595,68.49 632,75.06799999999998 669,77.862"/><circle cx="225" cy="69.41399999999999" r="4" class="dot"/><text class="b" x="225" y="59.41399999999999" text-anchor="middle">36.6k</text><circle cx="484" cy="33.22399999999999" r="4" class="dot"/><text class="b" x="484" y="23.22399999999999" text-anchor="middle">53.1k</text><circle cx="669" cy="77.862" r="4" class="dot"/><text class="b" x="669" y="67.862" text-anchor="middle">32.8k</text><text x="40" y="172" text-anchor="middle">May 2025</text><text x="151" y="172" text-anchor="middle">Aug</text><text x="262" y="172" text-anchor="middle">Nov</text><text x="373" y="172" text-anchor="middle">Feb 2026</text><text x="484" y="172" text-anchor="middle">May</text><text x="595" y="172" text-anchor="middle">Aug</text><text x="669" y="172" text-anchor="middle">Oct</text></svg>
-        <figcaption>SpyFu estimates monthly US organic clicks. SE Ranking puts November 2026 at about 18,800 visits.</figcaption>
-      </figure>
+      <h2>Two searches show where switchers end up</h2>
       <div class="row">
-        <div class="title">The drop is bigger than last year's</div>
-        <div class="desc">Clicks fell 38% from 53,100 in May to 32,800 in October. Clicks also dipped after a summer peak in 2025. This October is still 10% below October 2025. <strong>I'd check this first:</strong> do the lost clicks come from a few pages or from the whole blog? In Search Console that's a comparison of May against October, by page.</div>
+        <div class="title">"supermetrics alternatives"</div>
+        <div class="desc">Advertisers pay about $218 a click on this search. Reddit ranks first. Google's AI Overview names Windsor.ai, Coupler.io, Funnel.io, Databox and Fivetran. Improvado ranks 12th, even though it has a 4,500-word page on exactly this topic. <strong>I'd fix this first</strong> by adding switcher stories and third-party reviews to that page.</div>
       </div>
+      <div class="row">
+        <div class="title">"supermetrics pricing"</div>
+        <div class="desc">About 260 US searches a month go here. Coupler.io, Windsor.ai and Vendr answer them. Windsor.ai uses its page to sell a cheaper plan. Improvado has no page for this search. <strong>I'd build one</strong> with a cost calculator for teams that outgrew Supermetrics.</div>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <a href="serp-supermetrics-alternatives.jpg" target="_blank" rel="noopener"><img src="serp-supermetrics-alternatives.jpg" alt="Google results for supermetrics alternatives with an AI Overview and Reddit first" /></a>
+          <figcaption>The AI Overview lists five tools without Improvado.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="serp-supermetrics-pricing.jpg" target="_blank" rel="noopener"><img src="serp-supermetrics-pricing.jpg" alt="Google results for supermetrics pricing led by Coupler.io, Windsor.ai and Vendr" /></a>
+          <figcaption>Competitors answer the pricing question.</figcaption>
+        </figure>
+      </div>
+      <p class="note" style="margin-top: 14px;">I took both screenshots on Dec 7. Search volumes and click prices are DataForSEO estimates for the US.</p>
     </section>
 
     <section>
-      <h2>Your comparison pages bring almost no search traffic</h2>
-      <figure class="chart">
-        <svg viewBox="0 0 700 106" width="100%" role="img" aria-label="Estimated monthly US visits by page group"><text x="192" y="16" text-anchor="end">All other pages</text><path d="M200,5h446.0a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-446.0z" class="lo"/><text class="b" x="656.0" y="16">5,459</text><text x="192" y="42" text-anchor="end">URLs with "agenc"</text><path d="M200,31h243.29803993405386a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-243.29803993405386z" class="lo"/><text class="b" x="453.29803993405386" y="42">3,000</text><text x="192" y="68" text-anchor="end">Strategic marketing guide</text><path d="M200,57h192.5195090675948a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-192.5195090675948z" class="lo"/><text class="b" x="402.5195090675948" y="68">2,384</text><text x="192" y="94" text-anchor="end">Alternatives and "vs" pages</text><path d="M200,83h2.266898699395494a2.266898699395494,2.266898699395494 0 0 1 2.266898699395494,2.266898699395494v9.466202601209012a2.266898699395494,2.266898699395494 0 0 1 -2.266898699395494,2.266898699395494h-2.266898699395494z" class="hi"/><text class="b" x="210.533797398791" y="94">55</text></svg>
-        <figcaption>These are estimated monthly US visits from your top 1,000 keywords in SE Ranking. They cover 10,900 of its 18,800 visits.</figcaption>
-      </figure>
+      <h2>Google can't see most of the MCP pages</h2>
       <div class="row">
-        <div class="title">You built the pages</div>
-        <div class="desc">Your sitemap lists 17 "Improvado vs" pages and 78 alternatives posts. Together they show about 55 visits a month in that sample. Lists of marketing agencies show 3,000. Agency lists can work, but their readers want an agency. Buyers comparing platforms land on the "vs" pages.</div>
-      </div>
-      <div class="row">
-        <div class="title">The brand query has no page of its own</div>
-        <div class="desc">You rank #5 for "improvado alternatives". The sitemap has no page made for that query. The AI Overview there cites Funnel, Whatagraph, Windsor.ai, Prooflytics and Martech Stack Builder. <strong>I'd check this first:</strong> which of your URLs does Google show for that query? How many impressions do queries with "alternative" or "vs" get each month?</div>
-      </div>
-      <table><tr><td class="q">improvado alternatives</td><td class="d"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></td><td class="p">#5</td></tr><tr><td class="q">marketing analytics tools</td><td class="d"><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></td><td class="p">#2</td></tr><tr><td class="q">marketing analytics platform</td><td class="d"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></td><td class="p">You are not in the top 9.</td></tr><tr><td class="q">supermetrics alternatives</td><td class="d"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></td><td class="p">You are not in the top 9.</td></tr></table>
-      <p class="note">The bars show your US organic position among the 9 results Google returned. SE Ranking gave the "tools" position. The other three come from one live read each on Nov 30. You publish <code>/blog/improvado-vs-supermetrics</code> and <code>/blog/supermetrics-alternatives-competitors</code>, yet neither reached the top 9 for "supermetrics alternatives".</p>
-    </section>
-
-    <section>
-      <h2>Two posts lead the traffic I could see</h2>
-      <figure class="chart">
-        <svg viewBox="0 0 700 158" width="100%" role="img" aria-label="Estimated monthly US visits for the top pages"><text x="192" y="16" text-anchor="end">Strategic marketing guide</text><path d="M200,5h446.0a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-446.0z" class="hi"/><text class="b" x="656.0" y="16">2,384</text><text x="192" y="42" text-anchor="end">Best agencies in New York</text><path d="M200,31h394.6577181208054a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-394.6577181208054z" class="hi"/><text class="b" x="604.6577181208054" y="42">2,112</text><text x="192" y="68" text-anchor="end">Retail KPIs</text><path d="M200,57h58.66778523489933a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-58.66778523489933z" class="lo"/><text class="b" x="268.6677852348993" y="68">332</text><text x="192" y="94" text-anchor="end">Integrated marketing comms</text><path d="M200,83h51.87248322147651a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-51.87248322147651z" class="lo"/><text class="b" x="261.8724832214765" y="94">296</text><text x="192" y="120" text-anchor="end">Best agencies in Florida</text><path d="M200,109h43.56711409395973a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-43.56711409395973z" class="lo"/><text class="b" x="253.56711409395973" y="120">252</text><text x="192" y="146" text-anchor="end">Best agencies in Atlanta</text><path d="M200,135h36.01677852348993a4,4 0 0 1 4,4v6a4,4 0 0 1 -4,4h-36.01677852348993z" class="lo"/><text class="b" x="246.01677852348993" y="146">212</text></svg>
-        <figcaption>These are estimated monthly US visits per page from the same SE Ranking sample.</figcaption>
-      </figure>
-      <div class="row">
-        <div class="title">Those visits could lead somewhere</div>
-        <div class="desc">The strategy guide and the New York agencies list together draw more than four times the next page. <strong>I'd check this first:</strong> how many demo requests start on those two posts? If few do, I'd link them to the product pages that fit their readers. Then I'd watch which links people click.</div>
-      </div>
-    </section>
-
-    <section>
-      <h2>The technical base is solid</h2>
-      <div class="row">
-        <div class="title">I found these strengths</div>
-        <div class="desc">Redirects, 404s and the canonical tag behave well. The pages carry FAQ and video schema. The server answers in 0.18 seconds. Your llms.txt is detailed and it lets AI crawlers in. Moz rates the domain 47 with 7,300 referring domains.</div>
-      </div>
-      <div class="row">
-        <div class="title">I found one weak spot</div>
-        <div class="desc">The homepage HTML weighs 975 KB and loads 113 external scripts. I didn't measure Core Web Vitals, so I'd start there with field data.</div>
+        <div class="title">The sitemap skips them</div>
+        <div class="desc">The /mcp hub links to 187 pages. On Dec 11 the sitemap listed 16 of them. Windsor.ai holds the top 3 for "google ads mcp". <strong>I'd add every MCP page to the sitemap in week 1.</strong> Then I'd track five of them for 90 days.</div>
       </div>
     </section>
 
@@ -120,26 +84,22 @@
         <div><span class="num">54 of 72</span><span class="sub">AI answers that cited Suno went to my hub.</span></div>
         <div class="desc">Suno's April 2026 audit tracked which pages AI assistants cited. Most of those citations pointed to the content hub I write for.</div>
       </div>
-      <div class="row">
-        <div><span class="num">2% → 13%</span><span class="sub">Email capture rose this much on <a href="https://draconicchart.com" target="_blank" rel="noopener" style="color: inherit;">DraconicChart</a>.</span></div>
-        <div class="desc">I build that web app myself. It has 400+ programmatic SEO pages. A weekly Search Console API job reports what Google has indexed. I instrumented each step of the capture flow and rebuilt it for phones.</div>
-      </div>
     </section>
 
     <section>
-      <h2>This is how I'd run the first month</h2>
+      <h2>This is how I'd run the first 90 days</h2>
       <div class="cols">
         <div>
-          <h3>In week 1 I'd measure</h3>
-          <p>I'd confirm these estimates in Search Console and GA4. Then I'd tie organic sessions to demo requests by page.</p>
+          <h3>In days 0 to 30 I'd measure</h3>
+          <p>I'd fix the sitemap and audit the traffic drop in Search Console. I'd launch the pricing page.</p>
         </div>
         <div>
-          <h3>In weeks 2 to 4 I'd build</h3>
-          <p>I'd write the "Improvado alternatives" page. I'd rework the Supermetrics and Funnel comparisons for buyers. I'd track who cites them in AI answers.</p>
+          <h3>In days 31 to 60 I'd build</h3>
+          <p>I'd add a migration page and rewrite the alternatives page. I'd ask switchers for G2 reviews.</p>
         </div>
         <div>
-          <h3>Anyone could check the numbers</h3>
-          <p>I'd make sure every number lives in an API, an MCP server or a dashboard. That way anyone can check them without asking me to report them.</p>
+          <h3>By day 90 I'd decide</h3>
+          <p>I'd count demo requests from switcher pages. That number decides whether the MCP test grows or stops.</p>
         </div>
       </div>
     </section>
