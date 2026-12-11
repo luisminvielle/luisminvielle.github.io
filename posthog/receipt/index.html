@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>receipt: ad attribution you can audit</title>
+<title>Receipt lets you audit your ad attribution</title>
 <style>body{margin:0;background:#fff;color:#111;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 20px 64px}h1{font-size:28px}h2{font-size:19px;margin-top:36px}pre{background:#f6f6f6;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;border-radius:6px}code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}a{color:#1d4aff}</style></head>
 <body><main>
-<h1>receipt: ad attribution you can audit</h1>
-<p>A small reference version of the pattern I run at DraconicChart. I rewrote it for this page, so it is not the production code. It has no dependencies. Run the tests with <code>node --test</code> (Node 20+).</p>
+<h1>Receipt lets you audit your ad attribution</h1>
+<p>This is a small reference version of the pattern I run at DraconicChart. I rewrote it for this page, so it is not the production code. It has no dependencies. Run the tests with <code>node --test</code> (Node 20+).</p>
 <p>An ad platform can tell you a campaign brought 14 sales. It can&#x27;t tell you which 14. This keeps the site&#x27;s own receipt:</p>
-<ol><li><code>updateReceipt</code> keeps two touches in a first-party cookie. The first touch is the one that discovered you and is never overwritten. The last touch is the latest one with a campaign signal, which is what a last-click report credits.</li><li><code>toPaymentMetadata</code> copies both touches into the payment and keeps each value under Mercado Pago&#x27;s 500-character limit.</li><li><code>fulfil</code> runs from the payment webhook. It is idempotent, so an order paid inside Instagram&#x27;s in-app browser completes even if the success page never runs its script.</li><li><code>reconcile</code> puts the platform&#x27;s conversions next to your own orders, campaign by campaign. A gap then has a name.</li></ol>
+<ol><li><code>updateReceipt</code> keeps two touches in a first-party cookie. The first touch records how the visitor found you. The code never overwrites it. The last touch records the latest campaign signal. A last-click report credits that touch.</li><li><code>toPaymentMetadata</code> copies both touches into the payment and keeps each value under Mercado Pago&#x27;s 500-character limit.</li><li><code>fulfil</code> runs from the payment webhook. It is idempotent, so an order paid inside Instagram&#x27;s in-app browser completes even if the success page never runs its script.</li><li><code>reconcile</code> puts the platform&#x27;s conversions next to your own orders, campaign by campaign. A gap then has a name.</li></ol>
 <p>No third-party pixel is needed for any of it.
 </p>
-<p><a href="receipt.mjs">receipt.mjs</a> · <a href="receipt.test.mjs">receipt.test.mjs</a> · <a href="https://github.com/luisminvielle/luisminvielle.github.io/tree/main/posthog/receipt">on GitHub</a> · <a href="../">back to the portfolio</a></p>
-<h2>receipt.mjs</h2>
+<p>You can download <a href="receipt.mjs">receipt.mjs</a> or <a href="receipt.test.mjs">receipt.test.mjs</a>, read the files <a href="https://github.com/luisminvielle/luisminvielle.github.io/tree/main/posthog/receipt">on GitHub</a> or go <a href="../">back to the portfolio</a>.</p>
+<h2>This is receipt.mjs.</h2>
 <pre><code>// receipt.mjs: a small reference version of the ad-attribution pattern I run at DraconicChart.
 // It is a rewrite for this page, not the production code. No dependencies; run the tests with `node --test`.
 //
@@ -132,7 +132,7 @@ export function reconcile(platformReport, orders, source) {
   });
 }
 </code></pre>
-<h2>receipt.test.mjs (9 tests, all passing)</h2>
+<h2>receipt.test.mjs holds 9 tests. All of them pass.</h2>
 <pre><code>import { test } from &#x27;node:test&#x27;;
 import assert from &#x27;node:assert/strict&#x27;;
 import { updateReceipt, toPaymentMetadata, fromPaymentMetadata, fulfil, reconcile, purchaseEventId } from &#x27;./receipt.mjs&#x27;;

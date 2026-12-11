@@ -32,54 +32,54 @@
 
 <section class="screen on" id="s0">
   <h1>Where did the sale go?</h1>
-  <p>A developer sees your ad in their Instagram feed. Your job is to get them to a paid order, then prove which ad did it. Four decisions, each based on something that happened to me.</p>
+  <p>A developer sees your ad in their Instagram feed. Your job is to get them to a paid order, then prove which ad did it. You make four decisions. Each one comes from something that happened to me.</p>
   <button class="go" data-next="s1" data-start>Start</button>
 </section>
 
 <section class="screen" id="s1" data-q="browser">
-  <div class="phone"><div class="bar">instagram.com · sponsored</div>Your checkout, but faster. Tap to see it.</div>
+  <div class="phone">This ad is sponsored on Instagram.<br><br>Your checkout just got faster. Tap to see it.</div>
   <p><strong>1.</strong> They tap the ad. Where does your page open?</p>
-  <button data-a="safari">In Safari, like every page you tested</button>
-  <button data-a="inapp" data-right>Inside Instagram's own browser</button>
-  <button data-a="chrome">In Chrome, because they're a developer</button>
-  <div class="verdict">Instagram and TikTok open links in their own in-app browser. It's a browser your QA matrix probably never covers.</div>
+  <button data-a="safari">It opens in Safari, like every page you tested.</button>
+  <button data-a="inapp" data-right>It opens inside Instagram's own browser.</button>
+  <button data-a="chrome">It opens in Chrome, because they're a developer.</button>
+  <div class="verdict">Instagram and TikTok open links in their own in-app browser. Your QA matrix probably never covers that browser.</div>
 </section>
 
 <section class="screen" id="s2" data-q="fulfil">
-  <div class="phone"><div class="bar">in-app browser · /checkout/success</div>Payment approved ✓<br>Loading your order…<br>Loading your order…</div>
+  <div class="phone">Your payment was approved ✓<br>We are loading your order…<br>We are still loading your order…</div>
   <p><strong>2.</strong> They paid. The success page loaded, but its script never ran, so the order never started. What fixes it?</p>
-  <button data-a="retry">A "Try again" button on the success page</button>
-  <button data-a="email">An email asking them to open the link in Safari</button>
-  <button data-a="webhook" data-right>Finish the order from the payment webhook, on the server</button>
-  <div class="verdict">The webhook arrives whatever browser the buyer used. Make fulfilment idempotent, so the page and the webhook can both call it and only the first one does the work. That's the fix I shipped in October.</div>
+  <button data-a="retry">Add a "Try again" button to the success page.</button>
+  <button data-a="email">Email them and ask them to open the link in Safari.</button>
+  <button data-a="webhook" data-right>Finish the order on the server when the payment webhook arrives.</button>
+  <div class="verdict">The webhook arrives whatever browser the buyer used. Make fulfilment idempotent, so the page and the webhook can both call it and only the first one does the work. I shipped that fix in October.</div>
 </section>
 
 <section class="screen" id="s3" data-q="attribution">
-  <div class="phone"><div class="bar">ads report · last 30 days · example numbers</div>Campaign "search": 7 conversions<br><br><div class="bar">your database</div>Orders whose last touch is "search": 2</div>
+  <div class="phone">The ad platform says the "search" campaign brought 7 conversions in 30 days.<br><br>Your database shows 2 orders whose last touch is "search".<br><br>These numbers are an example.</div>
   <p><strong>3.</strong> Who is right?</p>
-  <button data-a="platform">The ad platform. It has the click ids.</button>
-  <button data-a="database">Your database. It has the money.</button>
-  <button data-a="receipt" data-right>You can't tell until every order names the campaign that brought it</button>
-  <div class="verdict">Keep a first-party receipt: the first and the last campaign touch, copied into the payment, written onto the order. Then the gap has a name. <a href="../receipt/" data-link="receipt">Here's the code, with tests.</a></div>
+  <button data-a="platform">The ad platform is right, because it has the click ids.</button>
+  <button data-a="database">Your database is right, because it has the money.</button>
+  <button data-a="receipt" data-right>You can't tell until every order names the campaign that brought it.</button>
+  <div class="verdict">Keep a first-party receipt. Store the first and the last campaign touch, copy them into the payment, then write them onto the order. Then the gap has a name. <a href="../receipt/" data-link="receipt">You can read the code and its tests.</a></div>
 </section>
 
 <section class="screen" id="s4" data-q="replay">
-  <div class="phone"><div class="bar">result page · iPhone</div>Reloading…<br>Reloading…<br>Reloading…</div>
+  <div class="phone">The result page keeps reloading on an iPhone.<br>It reloads again.<br>It reloads again.</div>
   <p><strong>4.</strong> The result page crash-reloads on iPhones. Where do you look first?</p>
-  <button data-a="wait">Wait for support emails to pile up</button>
-  <button data-a="replay" data-right>Session Replay, filtered to iOS Safari</button>
+  <button data-a="wait">Wait for support emails to pile up.</button>
+  <button data-a="replay" data-right>Open Session Replay and filter it to iOS Safari.</button>
   <button data-a="budget">Raise the budget. Some of them will get through.</button>
   <div class="verdict">Replays showed me the pattern. Across six releases the crash-reloads went from 35% of result-page sessions to 26%.</div>
 </section>
 
 <section class="screen" id="s5">
   <h1 id="final"></h1>
-  <p>Every answer here comes from DraconicChart, the consumer web app I grow and build. An ad is only as good as the path after the click. A growth marketer who can fix that path, then prove what the spend did, is the one I try to be.</p>
-  <p><a href="../" data-link="portfolio">See the campaigns I'm proud of</a> · <a href="../receipt/" data-link="receipt">Read the attribution code</a></p>
+  <p>Every answer here comes from DraconicChart. I grow and build that consumer web app. An ad is only as good as the path after the click. I try to fix that path, then prove what the spend did.</p>
+  <p>You can <a href="../" data-link="portfolio">see the campaigns I'm proud of</a> or <a href="../receipt/" data-link="receipt">read the attribution code</a>.</p>
   <button data-restart>Play again</button>
 </section>
 
-<footer>Made by Luis Minvielle for his PostHog application. This page uses PostHog to count plays and answers, without cookies.</footer>
+<footer>Luis Minvielle made this page for his PostHog application. It uses PostHog to count plays and answers without cookies.</footer>
 </main>
 
 <script>
@@ -91,7 +91,7 @@
   let right = 0, answered = 0;
   const show = (id) => {
     document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
-    document.getElementById('score').textContent = answered ? `${right} of ${answered} right` : '';
+    document.getElementById('score').textContent = answered ? `You have ${right} of ${answered} right.` : '';
     const first = document.querySelector(`#${id} button`);
     if (first) first.focus({ preventScroll: true });
   };
@@ -116,14 +116,14 @@
       e.stopPropagation();
       const to = order[order.indexOf(screen.id) + 1];
       if (to === 's5') {
-        document.getElementById('final').textContent = right === 4 ? 'Four of four. You would have saved that sale.' : `${right} of 4. Every one of these cost somebody a sale.`;
+        document.getElementById('final').textContent = right === 4 ? 'You got four of four. You would have saved that sale.' : `You got ${right} of 4. Every one of these cost somebody a sale.`;
         posthog.capture('game_finished', { score: right });
       }
       show(to);
     });
     screen.appendChild(next);
     next.focus();
-    document.getElementById('score').textContent = `${right} of ${answered} right`;
+    document.getElementById('score').textContent = `You have ${right} of ${answered} right.`;
   });
   document.querySelector('[data-restart]').addEventListener('click', () => {
     document.querySelectorAll('.screen[data-q]').forEach((s) => {
