@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Where did the sale go?</title>
+<style>
+  body { margin: 0; background: #fff; color: #111; font: 18px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 620px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; }
+  .screen { display: none; }
+  .screen.on { display: block; }
+  .phone { border: 2px solid #111; border-radius: 22px; padding: 18px; margin: 18px 0; background: #fafafa; font-family: ui-monospace, Menlo, monospace; font-size: 14px; min-height: 70px; }
+  .bar { font-size: 12px; color: #777; border-bottom: 1px solid #ddd; margin: -6px 0 10px; padding-bottom: 6px; }
+  button { display: block; width: 100%; text-align: left; font: inherit; font-size: 17px; padding: 12px 14px; margin: 10px 0; border: 1px solid #111; border-radius: 6px; background: #fff; cursor: pointer; }
+  button:hover, button:focus { background: #f1f1f1; }
+  button.go { background: #111; color: #fff; text-align: center; }
+  .verdict { margin: 14px 0; padding: 12px 14px; border-left: 4px solid #111; background: #f6f6f6; display: none; }
+  .verdict.on { display: block; }
+  .score { font-size: 14px; color: #555; }
+  a { color: #1d4aff; }
+  footer { margin-top: 40px; font-size: 14px; color: #555; }
+</style>
+</head>
+<body>
+<main>
+<p class="score" id="score" aria-live="polite"></p>
+
+<section class="screen on" id="s0">
+  <h1>Where did the sale go?</h1>
+  <p>A developer sees your ad in their Instagram feed. Your job is to get them to a paid order, then prove which ad did it. Four decisions, each based on something that happened to me.</p>
+  <button class="go" data-next="s1" data-start>Start</button>
+</section>
+
+<section class="screen" id="s1" data-q="browser">
+  <div class="phone"><div class="bar">instagram.com · sponsored</div>Your checkout, but faster. Tap to see it.</div>
+  <p><strong>1.</strong> They tap the ad. Where does your page open?</p>
+  <button data-a="safari">In Safari, like every page you tested</button>
+  <button data-a="inapp" data-right>Inside Instagram's own browser</button>
+  <button data-a="chrome">In Chrome, because they're a developer</button>
+  <div class="verdict">Instagram and TikTok open links in their own in-app browser. It's a browser your QA matrix probably never covers.</div>
+</section>
+
+<section class="screen" id="s2" data-q="fulfil">
+  <div class="phone"><div class="bar">in-app browser · /checkout/success</div>Payment approved ✓<br>Loading your order…<br>Loading your order…</div>
+  <p><strong>2.</strong> They paid. The success page loaded, but its script never ran, so the order never started. What fixes it?</p>
+  <button data-a="retry">A "Try again" button on the success page</button>
+  <button data-a="email">An email asking them to open the link in Safari</button>
+  <button data-a="webhook" data-right>Finish the order from the payment webhook, on the server</button>
+  <div class="verdict">The webhook arrives whatever browser the buyer used. Make fulfilment idempotent, so the page and the webhook can both call it and only the first one does the work. That's the fix I shipped in October.</div>
+</section>
+
+<section class="screen" id="s3" data-q="attribution">
+  <div class="phone"><div class="bar">ads report · last 30 days · example numbers</div>Campaign "search": 7 conversions<br><br><div class="bar">your database</div>Orders whose last touch is "search": 2</div>
+  <p><strong>3.</strong> Who is right?</p>
+  <button data-a="platform">The ad platform. It has the click ids.</button>
+  <button data-a="database">Your database. It has the money.</button>
+  <button data-a="receipt" data-right>You can't tell until every order names the campaign that brought it</button>
+  <div class="verdict">Keep a first-party receipt: the first and the last campaign touch, copied into the payment, written onto the order. Then the gap has a name. <a href="../receipt/" data-link="receipt">Here's the code, with tests.</a></div>
+</section>
+
+<section class="screen" id="s4" data-q="replay">
+  <div class="phone"><div class="bar">result page · iPhone</div>Reloading…<br>Reloading…<br>Reloading…</div>
+  <p><strong>4.</strong> The result page crash-reloads on iPhones. Where do you look first?</p>
+  <button data-a="wait">Wait for support emails to pile up</button>
+  <button data-a="replay" data-right>Session Replay, filtered to iOS Safari</button>
+  <button data-a="budget">Raise the budget. Some of them will get through.</button>
+  <div class="verdict">Replays showed me the pattern. Across six releases the crash-reloads went from 35% of result-page sessions to 26%.</div>
+</section>
+
+<section class="screen" id="s5">
+  <h1 id="final"></h1>
+  <p>Every answer here comes from DraconicChart, the consumer web app I grow and build. An ad is only as good as the path after the click. A growth marketer who can fix that path, then prove what the spend did, is the one I try to be.</p>
+  <p><a href="../" data-link="portfolio">See the campaigns I'm proud of</a> · <a href="../receipt/" data-link="receipt">Read the attribution code</a></p>
+  <button data-restart>Play again</button>
+</section>
+
+<footer>Made by Luis Minvielle for his PostHog application. This page uses PostHog to count plays and answers, without cookies.</footer>
+</main>
+
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_VaTh2JbVSosrEF9wur7b6a4n9SblENZbFmKoUlpneMY', { api_host: 'https://us.i.posthog.com', persistence: 'memory', person_profiles: 'identified_only' });
+  posthog.register({ app: 'posthog-application-game' });
+
+  const order = ['s0', 's1', 's2', 's3', 's4', 's5'];
+  let right = 0, answered = 0;
+  const show = (id) => {
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+    document.getElementById('score').textContent = answered ? `${right} of ${answered} right` : '';
+    const first = document.querySelector(`#${id} button`);
+    if (first) first.focus({ preventScroll: true });
+  };
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-link]');
+    if (link) posthog.capture('game_link_clicked', { link: link.dataset.link });
+    const b = event.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-start')) { posthog.capture('game_started'); show('s1'); return; }
+    if (b.hasAttribute('data-restart')) { right = 0; answered = 0; posthog.capture('game_restarted'); show('s1'); return; }
+    const screen = b.closest('.screen');
+    if (screen.dataset.done) { show(order[order.indexOf(screen.id) + 1]); return; }
+    const isRight = b.hasAttribute('data-right');
+    answered += 1; if (isRight) right += 1;
+    posthog.capture('game_answer', { question: screen.dataset.q, answer: b.dataset.a, correct: isRight });
+    screen.querySelectorAll('button').forEach((x) => { x.disabled = true; x.style.opacity = x.hasAttribute('data-right') ? 1 : 0.45; });
+    screen.querySelector('.verdict').classList.add('on');
+    const next = document.createElement('button');
+    next.className = 'go'; next.textContent = screen.id === 's4' ? 'See how you did' : 'Next';
+    screen.dataset.done = '1'; next.disabled = false; next.style.opacity = 1;
+    next.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const to = order[order.indexOf(screen.id) + 1];
+      if (to === 's5') {
+        document.getElementById('final').textContent = right === 4 ? 'Four of four. You would have saved that sale.' : `${right} of 4. Every one of these cost somebody a sale.`;
+        posthog.capture('game_finished', { score: right });
+      }
+      show(to);
+    });
+    screen.appendChild(next);
+    next.focus();
+    document.getElementById('score').textContent = `${right} of ${answered} right`;
+  });
+  document.querySelector('[data-restart]').addEventListener('click', () => {
+    document.querySelectorAll('.screen[data-q]').forEach((s) => {
+      delete s.dataset.done;
+      s.querySelector('.verdict').classList.remove('on');
+      s.querySelectorAll('button').forEach((x) => { if (x.classList.contains('go')) x.remove(); else { x.disabled = false; x.style.opacity = 1; } });
+    });
+  });
+</script>
+</body>
+</html>

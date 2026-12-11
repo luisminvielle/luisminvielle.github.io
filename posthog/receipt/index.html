@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>receipt: ad attribution you can audit</title>
+<style>body{margin:0;background:#fff;color:#111;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 20px 64px}h1{font-size:28px}h2{font-size:19px;margin-top:36px}pre{background:#f6f6f6;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;border-radius:6px}code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}a{color:#1d4aff}</style></head>
+<body><main>
+<h1>receipt: ad attribution you can audit</h1>
+<p>A small reference version of the pattern I run at DraconicChart. I rewrote it for this page, so it is not the production code. It has no dependencies. Run the tests with <code>node --test</code> (Node 20+).</p>
+<p>An ad platform can tell you a campaign brought 14 sales. It can&#x27;t tell you which 14. This keeps the site&#x27;s own receipt:</p>
+<ol><li><code>updateReceipt</code> keeps two touches in a first-party cookie. The first touch is the one that discovered you and is never overwritten. The last touch is the latest one with a campaign signal, which is what a last-click report credits.</li><li><code>toPaymentMetadata</code> copies both touches into the payment and keeps each value under Mercado Pago&#x27;s 500-character limit.</li><li><code>fulfil</code> runs from the payment webhook. It is idempotent, so an order paid inside Instagram&#x27;s in-app browser completes even if the success page never runs its script.</li><li><code>reconcile</code> puts the platform&#x27;s conversions next to your own orders, campaign by campaign. A gap then has a name.</li></ol>
+<p>No third-party pixel is needed for any of it.
+</p>
+<p><a href="receipt.mjs">receipt.mjs</a> · <a href="receipt.test.mjs">receipt.test.mjs</a> · <a href="https://github.com/luisminvielle/luisminvielle.github.io/tree/main/posthog/receipt">on GitHub</a> · <a href="../">back to the portfolio</a></p>
+<h2>receipt.mjs</h2>
+<pre><code>// receipt.mjs: a small reference version of the ad-attribution pattern I run at DraconicChart.
+// It is a rewrite for this page, not the production code. No dependencies; run the tests with `node --test`.
+//
+// The idea: an ad platform can tell you a campaign brought 14 sales. It can&#x27;t tell you which 14.
+// So the site keeps its own receipt. A first-party cookie stores two touches:
+//   first: the touch that discovered us. Written once, never overwritten.
+//   last:  the latest touch that carried a campaign signal. That&#x27;s what the platform&#x27;s last-click report credits.
+// Checkout copies both into the payment&#x27;s metadata. The payment webhook writes them onto the order.
+// Then each order names its campaign. The platform&#x27;s report can be checked against our own rows.
+
+export const CAMPAIGN_PARAMS = [&#x27;utm_source&#x27;, &#x27;utm_medium&#x27;, &#x27;utm_campaign&#x27;, &#x27;utm_content&#x27;, &#x27;utm_term&#x27;, &#x27;gclid&#x27;, &#x27;fbclid&#x27;, &#x27;rdt_cid&#x27;, &#x27;li_fat_id&#x27;];
+const METADATA_LIMIT = 500; // Mercado Pago keeps 500 characters per metadata value and lowercases keys.
+
+/** Reads campaign signals from a landing URL. Returns null for a visit with no campaign signal (organic, direct). */
+export function touchFromUrl(url, now = new Date()) {
+  const params = new URL(url).searchParams;
+  const touch = {};
+  for (const key of CAMPAIGN_PARAMS) {
+    const value = params.get(key);
+    if (value) touch[key.replace(&#x27;utm_&#x27;, &#x27;&#x27;)] = value.slice(0, 100);
+  }
+  if (Object.keys(touch).length === 0) return null;
+  touch.ts = now.toISOString().slice(0, 19);
+  touch.path = new URL(url).pathname;
+  return touch;
+}
+
+/** The first visit is recorded even without a campaign, so organic discovery stays visible next to paid. */
+export function organicTouch(url, referrer = &#x27;&#x27;, now = new Date()) {
+  return { source: referrer ? new URL(referrer).hostname : &#x27;direct&#x27;, medium: &#x27;organic&#x27;, ts: now.toISOString().slice(0, 19), path: new URL(url).pathname };
+}
+
+/**
+ * Updates the two-touch receipt for one page view.
+ * `receipt` is the parsed cookie (or null on a first visit).
+ */
+export function updateReceipt(receipt, url, referrer = &#x27;&#x27;, now = new Date()) {
+  const campaign = touchFromUrl(url, now);
+  const first = receipt?.f ?? campaign ?? organicTouch(url, referrer, now);
+  const last = campaign ?? receipt?.l ?? null;
+  return { f: first, l: last };
+}
+
+/** Packs the receipt into payment metadata: short lowercase keys, each value under the provider&#x27;s limit. */
+export function toPaymentMetadata(receipt) {
+  const pack = (touch) =&gt; {
+    if (!touch) return undefined;
+    let json = JSON.stringify(touch);
+    // Drop the least useful fields first until it fits.
+    for (const field of [&#x27;term&#x27;, &#x27;content&#x27;, &#x27;path&#x27;, &#x27;li_fat_id&#x27;, &#x27;rdt_cid&#x27;]) {
+      if (json.length &lt;= METADATA_LIMIT) break;
+      const { [field]: _dropped, ...rest } = JSON.parse(json);
+      json = JSON.stringify(rest);
+    }
+    return json.length &lt;= METADATA_LIMIT ? json : JSON.stringify({ source: touch.source, campaign: touch.campaign, ts: touch.ts });
+  };
+  return { attr_first: pack(receipt?.f), attr_last: pack(receipt?.l) };
+}
+
+/** The webhook side: turns payment metadata back into columns for the order row. */
+export function fromPaymentMetadata(metadata = {}) {
+  const read = (value) =&gt; {
+    try { return value ? JSON.parse(value) : null; } catch { return null; }
+  };
+  const first = read(metadata.attr_first);
+  const last = read(metadata.attr_last);
+  return {
+    first_source: first?.source ?? null,
+    first_campaign: first?.campaign ?? null,
+    last_source: last?.source ?? null,
+    last_campaign: last?.campaign ?? null,
+    last_click_id: last?.gclid ?? last?.fbclid ?? last?.rdt_cid ?? last?.li_fat_id ?? null,
+  };
+}
+
+/** One id for the browser event and the server event, so the platform counts the purchase once. */
+export function purchaseEventId(orderId) {
+  return `purchase_${orderId}`;
+}
+
+/**
+ * Fulfils a paid order from the payment webhook. It&#x27;s idempotent: the browser&#x27;s success page, the webhook
+ * and any retry can all call it. Only the first call does the work.
+ * This is the fix for a checkout that never finishes in an in-app browser (Instagram, TikTok, Gmail):
+ * the success page there may load without running its script, so the order can&#x27;t depend on it.
+ */
+export function fulfil(orders, payment) {
+  const order = orders.get(payment.orderId);
+  if (!order) throw new Error(`unknown order ${payment.orderId}`);
+  if (order.status === &#x27;fulfilled&#x27;) return { order, didWork: false };
+  if (payment.status !== &#x27;approved&#x27;) return { order, didWork: false };
+  const updated = {
+    ...order,
+    status: &#x27;fulfilled&#x27;,
+    fulfilledBy: payment.via, // &#x27;webhook&#x27; or &#x27;success_page&#x27;
+    ...fromPaymentMetadata(payment.metadata),
+  };
+  orders.set(order.id, updated);
+  return { order: updated, didWork: true };
+}
+
+/**
+ * Checks a platform&#x27;s last-click conversion report against our own orders.
+ * platformReport: [{ campaign, conversions }]. orders: rows with last_campaign and last_source.
+ * Returns one row per campaign with both counts and the gap, so a mismatch has a name.
+ */
+export function reconcile(platformReport, orders, source) {
+  const ours = new Map();
+  for (const order of orders) {
+    if (order.status !== &#x27;fulfilled&#x27; || order.last_source !== source) continue;
+    const key = order.last_campaign ?? &#x27;(no campaign)&#x27;;
+    ours.set(key, (ours.get(key) ?? 0) + 1);
+  }
+  const campaigns = new Set([...platformReport.map((row) =&gt; row.campaign), ...ours.keys()]);
+  return [...campaigns].sort().map((campaign) =&gt; {
+    const platform = platformReport.find((row) =&gt; row.campaign === campaign)?.conversions ?? 0;
+    const database = ours.get(campaign) ?? 0;
+    return { campaign, platform, database, gap: platform - database };
+  });
+}
+</code></pre>
+<h2>receipt.test.mjs (9 tests, all passing)</h2>
+<pre><code>import { test } from &#x27;node:test&#x27;;
+import assert from &#x27;node:assert/strict&#x27;;
+import { updateReceipt, toPaymentMetadata, fromPaymentMetadata, fulfil, reconcile, purchaseEventId } from &#x27;./receipt.mjs&#x27;;
+
+const t0 = new Date(&#x27;2026-12-01T10:00:00Z&#x27;);
+const t1 = new Date(&#x27;2026-12-05T10:00:00Z&#x27;);
+
+test(&#x27;the first touch is written once and never overwritten&#x27;, () =&gt; {
+  let receipt = updateReceipt(null, &#x27;https://example.com/?utm_source=reddit&amp;utm_campaign=replay-bug&#x27;, &#x27;&#x27;, t0);
+  receipt = updateReceipt(receipt, &#x27;https://example.com/?utm_source=google&amp;utm_campaign=brand&amp;gclid=abc&#x27;, &#x27;&#x27;, t1);
+  assert.equal(receipt.f.source, &#x27;reddit&#x27;);
+  assert.equal(receipt.l.source, &#x27;google&#x27;);
+  assert.equal(receipt.l.gclid, &#x27;abc&#x27;);
+});
+
+test(&#x27;an organic first visit stays visible, then paid takes the last touch&#x27;, () =&gt; {
+  let receipt = updateReceipt(null, &#x27;https://example.com/blog/post&#x27;, &#x27;https://news.ycombinator.com/item?id=1&#x27;, t0);
+  assert.equal(receipt.f.medium, &#x27;organic&#x27;);
+  assert.equal(receipt.f.source, &#x27;news.ycombinator.com&#x27;);
+  assert.equal(receipt.l, null);
+  receipt = updateReceipt(receipt, &#x27;https://example.com/?utm_source=linkedin&amp;utm_campaign=context-layer&#x27;, &#x27;&#x27;, t1);
+  assert.equal(receipt.f.source, &#x27;news.ycombinator.com&#x27;);
+  assert.equal(receipt.l.campaign, &#x27;context-layer&#x27;);
+});
+
+test(&#x27;a later visit with no campaign keeps the last campaign touch&#x27;, () =&gt; {
+  let receipt = updateReceipt(null, &#x27;https://example.com/?utm_source=google&amp;utm_campaign=search&amp;gclid=g1&#x27;, &#x27;&#x27;, t0);
+  receipt = updateReceipt(receipt, &#x27;https://example.com/pricing&#x27;, &#x27;&#x27;, t1);
+  assert.equal(receipt.l.gclid, &#x27;g1&#x27;);
+});
+
+test(&#x27;payment metadata survives the round trip and fits the 500-character limit&#x27;, () =&gt; {
+  const long = &#x27;x&#x27;.repeat(400);
+  const receipt = updateReceipt(null, `https://example.com/?utm_source=google&amp;utm_campaign=search&amp;utm_term=${long}&amp;utm_content=${long}&amp;gclid=g1`, &#x27;&#x27;, t0);
+  const metadata = toPaymentMetadata(receipt);
+  assert.ok(metadata.attr_first.length &lt;= 500);
+  assert.ok(metadata.attr_last.length &lt;= 500);
+  const columns = fromPaymentMetadata(metadata);
+  assert.equal(columns.last_campaign, &#x27;search&#x27;);
+  assert.equal(columns.last_click_id, &#x27;g1&#x27;);
+});
+
+test(&#x27;broken metadata never breaks the webhook&#x27;, () =&gt; {
+  assert.deepEqual(fromPaymentMetadata({ attr_last: &#x27;{not json&#x27; }).last_campaign, null);
+});
+
+test(&#x27;an order paid inside an in-app browser is fulfilled by the webhook, once&#x27;, () =&gt; {
+  const orders = new Map([[&#x27;o1&#x27;, { id: &#x27;o1&#x27;, status: &#x27;pending&#x27; }]]);
+  const metadata = toPaymentMetadata(updateReceipt(null, &#x27;https://example.com/?utm_source=instagram&amp;utm_campaign=story&amp;fbclid=f1&#x27;, &#x27;&#x27;, t0));
+  // The success page loaded inside Instagram but its script never ran, so only the webhook arrives.
+  const first = fulfil(orders, { orderId: &#x27;o1&#x27;, status: &#x27;approved&#x27;, via: &#x27;webhook&#x27;, metadata });
+  assert.equal(first.didWork, true);
+  assert.equal(first.order.fulfilledBy, &#x27;webhook&#x27;);
+  assert.equal(first.order.last_campaign, &#x27;story&#x27;);
+  // A retry, or the success page finally running in another browser, does nothing.
+  const second = fulfil(orders, { orderId: &#x27;o1&#x27;, status: &#x27;approved&#x27;, via: &#x27;success_page&#x27;, metadata });
+  assert.equal(second.didWork, false);
+  assert.equal(orders.get(&#x27;o1&#x27;).fulfilledBy, &#x27;webhook&#x27;);
+});
+
+test(&#x27;a pending cash payment does not fulfil the order&#x27;, () =&gt; {
+  const orders = new Map([[&#x27;o2&#x27;, { id: &#x27;o2&#x27;, status: &#x27;pending&#x27; }]]);
+  assert.equal(fulfil(orders, { orderId: &#x27;o2&#x27;, status: &#x27;pending&#x27;, via: &#x27;webhook&#x27;, metadata: {} }).didWork, false);
+});
+
+test(&#x27;browser and server events share one id&#x27;, () =&gt; {
+  assert.equal(purchaseEventId(&#x27;o1&#x27;), &#x27;purchase_o1&#x27;);
+});
+
+test(&#x27;reconcile names the gap per campaign&#x27;, () =&gt; {
+  const orders = [
+    { status: &#x27;fulfilled&#x27;, last_source: &#x27;google&#x27;, last_campaign: &#x27;search&#x27; },
+    { status: &#x27;fulfilled&#x27;, last_source: &#x27;google&#x27;, last_campaign: &#x27;search&#x27; },
+    { status: &#x27;fulfilled&#x27;, last_source: &#x27;google&#x27;, last_campaign: &#x27;brand&#x27; },
+    { status: &#x27;fulfilled&#x27;, last_source: &#x27;reddit&#x27;, last_campaign: &#x27;replay-bug&#x27; },
+    { status: &#x27;pending&#x27;, last_source: &#x27;google&#x27;, last_campaign: &#x27;search&#x27; },
+  ];
+  const report = [{ campaign: &#x27;search&#x27;, conversions: 7 }, { campaign: &#x27;brand&#x27;, conversions: 1 }, { campaign: &#x27;pmax&#x27;, conversions: 3 }];
+  assert.deepEqual(reconcile(report, orders, &#x27;google&#x27;), [
+    { campaign: &#x27;brand&#x27;, platform: 1, database: 1, gap: 0 },
+    { campaign: &#x27;pmax&#x27;, platform: 3, database: 0, gap: 3 },
+    { campaign: &#x27;search&#x27;, platform: 7, database: 2, gap: 5 },
+  ]);
+});
+</code></pre>
+</main></body></html>

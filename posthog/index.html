@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Luis Minvielle: campaigns I am proud of</title>
+<style>
+  body { margin: 0; background: #fff; color: #111; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 16px; }
+  h2 { font-size: 21px; line-height: 1.35; margin: 48px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul { padding-left: 20px; }
+  a { color: #1d4aff; }
+  .muted { color: #555; font-size: 15px; }
+  .ads { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 16px 0; }
+  .ad { aspect-ratio: 1 / 1; border: 1px solid #111; border-radius: 6px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; }
+  .ad .big { font-size: 22px; line-height: 1.2; font-weight: 700; }
+  .ad .small { font-size: 13px; color: #444; }
+  .ad.dark { background: #151515; color: #fff; }
+  .ad.dark .small { color: #bbb; }
+  .ad.warm { background: #fdf3d8; }
+  .phone { font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: #f3f3f3; border-radius: 4px; padding: 6px 8px; }
+  .ad.dark .phone { background: #2a2a2a; }
+  .tag { font-size: 12px; text-transform: none; color: #666; margin: -8px 0 8px; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>These are the campaigns I am proud of, with what each one did.</h1>
+<p>I am Luis Minvielle. I lead growth at DraconicChart, a consumer astrology web app, where I also write the code. Before that I helped clients scale paid budgets. I wrote postcards for US campaigns and branded stories for CNN. My budgets have been small next to yours, so this page shows what I did with them and how I checked it.</p>
+
+<h2>1. I would start with an ad built from a real bug.</h2>
+<p>In October a buyer paid for a reading from inside Instagram's in-app browser. The success page loaded, but the step that starts her reading never ran there. She paid and saw nothing. Every team tests Safari and Chrome. Very few test the browser inside Instagram, TikTok or Gmail, where many mobile buyers tap Pay. My take on developer ads: the best one shows a bug the reader has already had.</p>
+<p><strong><a href="game/">Play the ad: "Where did the sale go?"</a></strong> It takes about a minute: four decisions, each based on something that happened to me. It counts plays and answers in PostHog, without cookies.</p>
+<div class="ads">
+  <div class="ad">
+    <div class="big">A buyer paid. Your success page never found out.</div>
+    <div class="phone">in-app browser · /checkout/success · claim() never ran</div>
+    <div class="small">Session Replay shows you the browser QA forgot. posthog.com</div>
+  </div>
+  <div class="ad dark">
+    <div class="big">Instagram's browser ate my checkout and didn't even say sorry.</div>
+    <div class="phone">▶ replay · tap · spinner · nothing</div>
+    <div class="small">Replay saw the whole thing. posthog.com</div>
+  </div>
+  <div class="ad warm">
+    <div class="big">Find the payment failures your test matrix never covers.</div>
+    <div class="phone">session + error + stack trace, one screen</div>
+    <div class="small">Watch the session, see the error, ship the fix. posthog.com</div>
+  </div>
+</div>
+<p class="tag">Three tones of one idea, set as 1:1 statics for Reddit and LinkedIn. The video version is a 15-second replay in 9:16: tap, spinner, nothing, then the hedgehog finds it. It would point to the existing /r/session-replay page. The real fix: I moved that step to the payment webhook, so the order completes on the server whatever browser the buyer uses.</p>
+
+<h2>2. I check every ad platform's number against my own database.</h2>
+<p>This year DraconicChart ran its first paid campaign: a Google Ads pilot with 6 campaigns and 17 ad groups in English and Spanish, across 7 countries. Joaquín runs the account day to day. I audited the plan, fixed the ads, changed the keywords after week one and wrote the measurement.</p>
+<ul>
+  <li>Google can report that a campaign brought sales. It cannot tell you which ones. I wrote first-party code that keeps the first and the last campaign touch, copies both into the Stripe or Mercado Pago payment, then writes them onto the order. Each sale names its campaign, so Google's last-click report can be checked against our own rows. <a href="receipt/">I rewrote the pattern as a small public module with 9 tests</a>, since the production code is private.</li>
+  <li>Purchases go to Meta from the server through the Conversions API, deduplicated by event id. Ad tags wait for consent in the EEA.</li>
+  <li>Before launch I fixed 39 of the 323 ad lines. Some called the paid reading free, which risks Google's misrepresentation policy. Others claimed an official tie to the astrologer that the site does not have.</li>
+  <li>In week one, questions such as "what is my moon and rising sign" were landing on a generic page. I moved them to the calculator pages built for them and added cross-negatives so Google stops preferring the old keyword.</li>
+</ul>
+
+<h2>3. I said no to an ad plan when the numbers said no.</h2>
+<p>In November I priced a printed keepsake edition with real vendor calculators in the US, Spain and Mexico. The honest forecast for paid ads lost money on the first order in the base case. So I recommended advertising the physical gift instead, which leaves about USD 85 per order before ads against about USD 62 for the digital one. I also moved the launch to Valentine's Day, because wax seals alone need 2 to 4 weeks and samples come first.</p>
+
+<h2>4. My own tests raised email capture from 2% to 13%.</h2>
+<p>Of the people who calculate a free chart, 2% left an email in July. By October and November it was about 13%. The tests were a bottom sheet for phones, exit prompts, an inline card and an offer that names each visitor's strongest draconic contact. The lifecycle email I built with Resend reached 99.5% delivered, 49% opens and 8% clicks across 13 campaigns.</p>
+
+<h2>5. Before I buy ads, I study which ads stayed live the longest.</h2>
+<p>I built a teardown of 324 astrology ad creatives from 181 advertisers in the Meta Ad Library. The Library publishes no spend for commercial ads, so I ranked them by how long each one stayed live and how often Meta grouped the creative. I wrote down where that proxy lies: survivorship, a pull taken two days before Black Friday, relaunched ads that reset their dates. For 77 EU ads I also read the public reach split by age and gender, about 6.6M people in total.</p>
+
+<h2>6. I helped clients scale paid budgets.</h2>
+<ul>
+  <li>Through Aguara Consulting Group I helped Jerry.ai, a US car insurance app, scale its PPC and paid social budget 300% in two years across Meta Ads and Google Ads (Search, Demand Gen, YouTube, UAC).</li>
+  <li>I helped MacuShop, an e-commerce brand, grow from 100K to 1.2M followers on Instagram and TikTok, with paid social on top.</li>
+</ul>
+
+<h2>7. I have written for mailboxes, the street and CNN.</h2>
+<ul>
+  <li>In 2022 I wrote 6x11" postcards, SMS, landing pages and digital ads for 20+ US political candidates in states such as CA, DE, MD, WI and MN.</li>
+  <li>At Satellogic, a satellite imaging company, I wrote out-of-home ads, SEM ads, video scripts and articles published on Forbes.</li>
+  <li>Since 2021 I write branded stories for CNN Create for brands such as Coca-Cola, Mastercard and the Champions League.</li>
+  <li>I helped launch <a href="https://relocateme.substack.com/">The Global Move</a>, a newsletter for developers who move abroad. It passed 9,000 subscribers in 12 months.</li>
+</ul>
+
+<h2>8. Your merch could be your direct mail.</h2>
+<p>PostHog spends about $60,000 a month on merch that already lands on developers' desks. A printed card in every parcel, carrying the buyer's own referral link, turns each parcel into direct mail with a code PostHog can track. Referral and direct mail would share one channel that already exists.</p>
+<p>For the next billboard buy, I would pick a comparable city with no posters before the money goes out, then write down in PostHog which numbers will decide it. One pair of cities is still noisy. It gives the vibes a baseline.</p>
+
+<footer>
+<p>Luis Minvielle. Buenos Aires, Argentina (UTC-3). Italian (EU) citizen.<br>
+<a href="mailto:luisminvielle@gmail.com">luisminvielle@gmail.com</a> · <a href="https://www.linkedin.com/in/luisminv">linkedin.com/in/luisminv</a> · <a href="https://draconicchart.com">draconicchart.com</a></p>
+</footer>
+
+</main>
+</body>
+</html>
