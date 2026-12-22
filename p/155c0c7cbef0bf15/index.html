@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Notes for Gary at Nixtla | Luis Minvielle</title>
+  <style>
+    :root { color-scheme: light dark; --bg: light-dark(#fff, #0e1012); --fg: light-dark(#141413, #f2f2ef); --mut: light-dark(#5c5c57, #9c9c94); --line: light-dark(#e5e5e0, #26292e); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 -apple-system, BlinkMacSystemFont, Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 40px 24px 56px; }
+    a { color: inherit; }
+    .meta { font-size: 13px; color: var(--mut); }
+    header { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    h1 { font-size: 26px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; margin: 8px 0 8px; }
+    h2 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 10px; }
+    header p { margin: 0; color: var(--mut); }
+    header p.goal { color: var(--fg); font-weight: 500; margin-bottom: 6px; }
+    section { padding: 24px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: 0; }
+    .row { display: grid; grid-template-columns: 1fr 2.4fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); align-items: baseline; }
+    .num { font: 600 17px/1.2 ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .sub { display: block; font-size: 12px; color: var(--mut); margin-top: 2px; }
+    .desc { color: var(--mut); }
+    .desc p { margin: 0 0 8px; } .desc p:last-child { margin: 0; }
+    .desc strong { color: var(--fg); font-weight: 600; }
+    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; align-items: start; }
+    .shot { margin: 0; }
+    .shot a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { font-size: 12px; color: var(--mut); margin-top: 6px; }
+    .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 12px; }
+    .cols h3 { font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+    .cols p { font-size: 12.5px; color: var(--mut); margin: 0; }
+    @media (max-width: 680px) { .row, .cols, .shots { grid-template-columns: 1fr; gap: 12px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="meta">I'm Luis Minvielle. I wrote this for Gary Young at Nixtla. You can reach me at luisminvielle [at] gmail [dot] com.</div>
+      <h1>I followed Nixtla's free users toward HubSpot and found three gaps</h1>
+      <p class="goal">I want to turn more open-source users into contacts your sales team can work.</p>
+      <p>On December 22, 2026 I took the path a StatsForecast user takes, logged out of everything. I submitted no forms. I can only see the public side, so each gap ends with the first question I'd ask your HubSpot data.</p>
+    </header>
+
+    <section>
+      <h2>1. The community Slack turns new users away</h2>
+      <div class="row">
+        <div><span class="num">3 of 3</span><span class="sub">invite links are closed to outsiders</span></div>
+        <div class="desc">
+          <p>I found three Slack invites across your four main READMEs and the docs. One says "This link is no longer active". The other two only accept emails from nixtla.io, alima.la or putler.com. Prefect's invite opened normally in the same browser.</p>
+          <p><strong>I'd fix it</strong> with one address you own, such as nixtla.io/slack, in every README and in the docs. The next time an invite expires, you update one redirect.</p>
+          <p><strong>I'd first ask:</strong> when did the last person from outside Nixtla join?</p>
+        </div>
+      </div>
+      <div class="shots">
+        <figure class="shot"><a href="slack-dead.jpg" target="_blank" rel="noopener"><img src="slack-dead.jpg" alt="Slack page that says This link is no longer active" /></a><figcaption>The "Missing something?" link in the StatsForecast README opens this page.</figcaption></figure>
+        <figure class="shot"><a href="slack-gated.jpg" target="_blank" rel="noopener"><img src="slack-gated.jpg" alt="Nixtla Community Slack signup limited to three email domains" /></a><figcaption>The Slack badge at the top of the README and the docs link both open this page.</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. The READMEs never mention TimeGPT or the free trial</h2>
+      <div class="row">
+        <div><span class="num">0 of 4</span><span class="sub">READMEs point to a paid product</span></div>
+        <div class="desc">
+          <p>I read the READMEs of StatsForecast, NeuralForecast, MLForecast and HierarchicalForecast on GitHub and on PyPI. PyPI counts 2 million StatsForecast downloads in the last month, automated installs included. Prefect and PyTorch Lightning link to their paid cloud from their READMEs with UTM tags.</p>
+          <p><strong>I'd fix it</strong> with one tagged link per README. HubSpot can then show which library each lead came from.</p>
+          <p><strong>I'd first ask:</strong> how many trial requests came from GitHub, PyPI or the docs this quarter?</p>
+        </div>
+      </div>
+      <div class="shots">
+        <figure class="shot"><a href="readme-nixtla.jpg" target="_blank" rel="noopener"><img src="readme-nixtla.jpg" alt="StatsForecast README on GitHub" /></a><figcaption>The StatsForecast README goes straight to the install command.</figcaption></figure>
+        <figure class="shot"><a href="readme-prefect.jpg" target="_blank" rel="noopener"><img src="readme-prefect.jpg" alt="Prefect README on GitHub with links to Prefect Cloud" /></a><figcaption>Prefect links to Prefect Cloud twice before the first code sample.</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. The trial form never asks which library the person already runs</h2>
+      <div class="row">
+        <div><span class="num">8 required fields</span><span class="sub">none covers open-source use</span></div>
+        <div class="desc">
+          <p>A team that runs StatsForecast in production fills in the same form as someone who has never heard of Nixtla. Your reps have to find that out on the call, unless the person writes it under "Use case".</p>
+          <p><strong>I'd fix it</strong> with one dropdown that asks "Which Nixtla library do you use today?". I'd save the answer as a HubSpot property.</p>
+          <p><strong>I'd first ask:</strong> do companies that already run a Nixtla library close more often?</p>
+        </div>
+      </div>
+      <div class="shots">
+        <figure class="shot"><a href="trial-form.jpg" target="_blank" rel="noopener"><img src="trial-form.jpg" alt="Nixtla free trial form" /></a><figcaption>This is the form at nixtla.io/book-a-free-trial.</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>I'd connect the three fixes in HubSpot</h2>
+      <div class="cols">
+        <div><h3>I'd record it</h3><p>Two contact properties hold the library and the link that brought the person.</p></div>
+        <div><h3>I'd route it</h3><p>A workflow sends people who already run a library to a rep first. Everyone else gets an email sequence.</p></div>
+        <div><h3>I'd report it</h3><p>One dashboard shows trials, meetings and deals by library. You'd see which one brings revenue.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>I've done this work before</h2>
+      <div class="row">
+        <div><span class="num">2% → 13%</span><span class="sub">of free users became contacts</span></div>
+        <div class="desc"><a href="https://draconicchart.com" target="_blank" rel="noopener">DraconicChart</a> also has a free tool. I designed, coded and measured the changes myself. The 2% covers July 4 to August 3, 2026. The 13% covers October and November.</div>
+      </div>
+      <div class="row">
+        <div><span class="num">49% opens</span><span class="sub">across 13 email campaigns</span></div>
+        <div class="desc">I built DraconicChart's CRM and email engine in code. I also wrote the code that ties each sale to the ad that brought it.</div>
+      </div>
+      <div class="row">
+        <div><span class="num">5 years</span><span class="sub">in B2B software sales</span></div>
+        <div class="desc">I sold at McAfee (Intel Security) and VU Security. I used Salesforce for three of those years, so I know what a rep needs to see on a lead.</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
